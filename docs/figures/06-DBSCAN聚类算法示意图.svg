@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 450" font-family="Times New Roman, serif">
+  <defs>
+    <marker id="alg-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="350" y="25" text-anchor="middle" font-size="14" font-weight="bold">Fig. 6. DBSCAN Clustering Algorithm Illustration</text>
+  
+  <!-- Left side: Algorithm visualization -->
+  <rect x="30" y="50" width="320" height="350" fill="none" stroke="#333" stroke-width="1"/>
+  <text x="190" y="70" text-anchor="middle" font-size="11" font-weight="bold">(a) Spatial Clustering Process</text>
+  
+  <!-- Grid background -->
+  <g stroke="#e0e0e0" stroke-width="0.5">
+    <line x1="50" y1="90" x2="330" y2="90"/>
+    <line x1="50" y1="140" x2="330" y2="140"/>
+    <line x1="50" y1="190" x2="330" y2="190"/>
+    <line x1="50" y1="240" x2="330" y2="240"/>
+    <line x1="50" y1="290" x2="330" y2="290"/>
+    <line x1="50" y1="340" x2="330" y2="340"/>
+    <line x1="50" y1="90" x2="50" y2="380"/>
+    <line x1="100" y1="90" x2="100" y2="380"/>
+    <line x1="150" y1="90" x2="150" y2="380"/>
+    <line x1="200" y1="90" x2="200" y2="380"/>
+    <line x1="250" y1="90" x2="250" y2="380"/>
+    <line x1="300" y1="90" x2="300" y2="380"/>
+  </g>
+  
+  <!-- Cluster 1 (dense) -->
+  <circle cx="90" cy="130" r="25" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="3,2"/>
+  <circle cx="80" cy="120" r="4" fill="#333"/>
+  <circle cx="95" cy="115" r="4" fill="#333"/>
+  <circle cx="100" cy="130" r="4" fill="#333"/>
+  <circle cx="85" cy="140" r="4" fill="#333"/>
+  <circle cx="75" cy="135" r="4" fill="#333"/>
+  <circle cx="105" cy="145" r="4" fill="#333"/>
+  <text x="90" y="170" text-anchor="middle" font-size="8">Cluster 1</text>
+  
+  <!-- Cluster 2 -->
+  <circle cx="250" cy="180" r="30" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="3,2"/>
+  <circle cx="240" cy="165" r="4" fill="#333"/>
+  <circle cx="260" cy="170" r="4" fill="#333"/>
+  <circle cx="255" cy="185" r="4" fill="#333"/>
+  <circle cx="235" cy="190" r="4" fill="#333"/>
+  <circle cx="265" cy="195" r="4" fill="#333"/>
+  <circle cx="245" cy="200" r="4" fill="#333"/>
+  <circle cx="270" cy="175" r="4" fill="#333"/>
+  <text x="250" y="225" text-anchor="middle" font-size="8">Cluster 2</text>
+  
+  <!-- Cluster 3 -->
+  <circle cx="130" cy="300" r="28" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="3,2"/>
+  <circle cx="120" cy="285" r="4" fill="#333"/>
+  <circle cx="140" cy="290" r="4" fill="#333"/>
+  <circle cx="125" cy="305" r="4" fill="#333"/>
+  <circle cx="145" cy="310" r="4" fill="#333"/>
+  <circle cx="115" cy="315" r="4" fill="#333"/>
+  <text x="130" y="345" text-anchor="middle" font-size="8">Cluster 3</text>
+  
+  <!-- Noise points -->
+  <circle cx="180" cy="110" r="3" fill="none" stroke="#333" stroke-width="1"/>
+  <circle cx="300" cy="280" r="3" fill="none" stroke="#333" stroke-width="1"/>
+  <circle cx="70" cy="250" r="3" fill="none" stroke="#333" stroke-width="1"/>
+  <circle cx="280" cy="330" r="3" fill="none" stroke="#333" stroke-width="1"/>
+  
+  <!-- Epsilon illustration -->
+  <circle cx="240" cy="165" r="20" fill="none" stroke="#666" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <line x1="240" y1="165" x2="260" y2="165" stroke="#666" stroke-width="0.8"/>
+  <text x="250" y="160" font-size="7" fill="#666">ε</text>
+  
+  <!-- Legend for left -->
+  <circle cx="60" cy="370" r="4" fill="#333"/>
+  <text x="75" y="373" font-size="8">Core point</text>
+  <circle cx="150" cy="370" r="3" fill="none" stroke="#333" stroke-width="1"/>
+  <text x="165" y="373" font-size="8">Noise</text>
+  <circle cx="240" cy="370" r="10" fill="none" stroke="#333" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="265" y="373" font-size="8">Cluster boundary</text>
+  
+  <!-- Right side: Pseudocode -->
+  <rect x="370" y="50" width="310" height="350" fill="none" stroke="#333" stroke-width="1"/>
+  <text x="525" y="70" text-anchor="middle" font-size="11" font-weight="bold">(b) Algorithm Pseudocode</text>
+  
+  <text x="385" y="95" font-size="9" font-weight="bold">Algorithm 1: DBSCAN</text>
+  <text x="385" y="115" font-size="9" font-weight="bold">Input:</text>
+  <text x="400" y="130" font-size="8" font-family="Courier New">D: dataset of points</text>
+  <text x="400" y="145" font-size="8" font-family="Courier New">ε: neighborhood radius</text>
+  <text x="400" y="160" font-size="8" font-family="Courier New">minPts: minimum points</text>
+  <text x="385" y="180" font-size="9" font-weight="bold">Output:</text>
+  <text x="400" y="195" font-size="8" font-family="Courier New">C: set of clusters</text>
+  
+  <line x1="385" y1="205" x2="660" y2="205" stroke="#ccc" stroke-width="0.5"/>
+  
+  <text x="385" y="225" font-size="8" font-family="Courier New">1: C ← ∅, label ← 0</text>
+  <text x="385" y="240" font-size="8" font-family="Courier New">2: for each point p ∈ D do</text>
+  <text x="400" y="255" font-size="8" font-family="Courier New">3:   if p.visited then continue</text>
+  <text x="400" y="270" font-size="8" font-family="Courier New">4:   p.visited ← true</text>
+  <text x="400" y="285" font-size="8" font-family="Courier New">5:   N ← regionQuery(p, ε)</text>
+  <text x="400" y="300" font-size="8" font-family="Courier New">6:   if |N| &lt; minPts then</text>
+  <text x="415" y="315" font-size="8" font-family="Courier New">7:     p.label ← NOISE</text>
+  <text x="400" y="330" font-size="8" font-family="Courier New">8:   else</text>
+  <text x="415" y="345" font-size="8" font-family="Courier New">9:     label ← label + 1</text>
+  <text x="415" y="360" font-size="8" font-family="Courier New">10:    expandCluster(p, N, label)</text>
+  <text x="385" y="375" font-size="8" font-family="Courier New">11: return C</text>
+  
+  <!-- Complexity note -->
+  <rect x="385" y="385" width="280" height="25" fill="#f5f5f5" stroke="#ccc" stroke-width="0.5"/>
+  <text x="525" y="402" text-anchor="middle" font-size="8">Time Complexity: O(n log n) with KD-Tree indexing</text>
+  
+  <!-- Footer -->
+  <text x="350" y="435" text-anchor="middle" font-size="9" fill="#666">Parameters: ε = 0.008° (~800m), minPts = 5 for crime hotspot detection</text>
+</svg>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="GB2312"?>
+<Metadata>
+  <MapSheetInformation>
+    <ProductName>GlobeLand30</ProductName>
+    <MapSheetName>N50_35</MapSheetName>
+    <ReferenceCoordinateSystem>WGS84</ReferenceCoordinateSystem>
+    <ElevationSystem>EGM96</ElevationSystem>
+    <MapProject>UTM</MapProject>
+    <LongitudeRange>E1140000-1200000</LongitudeRange>
+    <LatitudeRange>N350000-400000</LatitudeRange>
+    <SixDegreesZoneNumber>50</SixDegreesZoneNumber>
+    <CentralMeridian>E117</CentralMeridian>
+    <CoordinateUnit>meter</CoordinateUnit>
+    <XcoordinateConstant>500000 Meters</XcoordinateConstant>
+  </MapSheetInformation>
+  <ProductInformation>
+    <Year>2000</Year>
+    <SpatialResolution>30</SpatialResolution>
+    <LandCoverImageFomat>GeoTiff</LandCoverImageFomat>
+    <LandCoverImageMode>IndexColor</LandCoverImageMode>
+    <FormatofCoordinateFile>TFW</FormatofCoordinateFile>
+    <SouthWestAbs>226201.90</SouthWestAbs>
+    <SouthWestOrd>3877156.69</SouthWestOrd>
+    <NouthWestAbs>243900.35</NouthWestAbs>
+    <NorthWestOrd>4432069.06</NorthWestOrd>
+    <NorthEastAbs>756099.65</NorthEastAbs>
+    <NorthEastOrd>4432069.06</NorthEastOrd>
+    <SouthEastAbs>773798.10</SouthEastAbs>
+    <SouthEastOrd>3877156.69</SouthEastOrd>
+    <ImageSource>TM</ImageSource>
+    <ImageSourceInfomationFileFormat>SHP</ImageSourceInfomationFileFormat>
+    <FirstClassNumber>10</FirstClassNumber>
+    <FirstClassListandValue>
+      <Croplands>10</Croplands>
+      <Forests>20</Forests>
+      <Grasslands>30</Grasslands>
+      <Shrublands>40</Shrublands>
+      <Wetland>50</Wetland>
+      <Waterbodies>60</Waterbodies>
+      <Tundra>70</Tundra>
+      <Imperviousarea>80</Imperviousarea>
+      <Barrenland>90</Barrenland>
+      <PermanentSnowOrIce>100</PermanentSnowOrIce>
+    </FirstClassListandValue>
+  </ProductInformation>
+  <ProductionAndCopyrightInformation>
+    <Producer>Heilongjiang Administration of Surveying Mapping and Geoinformation</Producer>
+    <ProduceDate>2013</ProduceDate>
+    <Copyrightowners>National Administration of Surveying Mapping and Geoinformation of China(NASG) National Geomatics Center of China(NGCC)</Copyrightowners>
+    <Distributor>National Geomatics Center of China</Distributor>
+    <Address>No.28 Lianhuachixi Road, Haidian District, Beijing, China</Address>
+    <PostCode>100830</PostCode>
+    <Tel>0086-63880127</Tel>
+    <Fax>0086-63880217</Fax>
+    <WebSite>www.ngcc.cn www.globallandcover.com</WebSite>
+    <Email>glc@ngcc.cn</Email>
+  </ProductionAndCopyrightInformation>
+</Metadata>

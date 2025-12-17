@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统设计文档</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 50px 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .header .subtitle {
+            font-size: 13px;
+            color: #999;
+        }
+        
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        
+        .card-header {
+            padding: 30px 25px;
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .card-1 .card-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+        
+        .card-2 .card-header {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+        }
+        
+        .card-3 .card-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+        
+        .card-4 .card-header {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+        }
+        
+        .card-body {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        
+        .card-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+        
+        .card-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #999;
+            margin-top: 3px;
+        }
+        
+        .card-link {
+            display: inline-block;
+            background: #f8f9fa;
+            color: #2c3e50;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .card:hover .card-link {
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .footer {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .footer h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .footer-link {
+            color: #2c3e50;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: #34495e;
+            text-decoration: underline;
+        }
+        
+        .footer-info {
+            font-size: 12px;
+            color: #999;
+            border-top: 1px solid #e9ecef;
+            padding-top: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏗️ 系统设计文档</h1>
+            <p>基于数字孪生的城市巡逻车智能路线规划系统</p>
+            <p class="subtitle">完整的架构、数据模型、模块划分和接口设计</p>
+        </div>
+        
+        <div class="cards">
+            <!-- 系统架构 -->
+            <a href="architecture.html" class="card card-1">
+                <div class="card-header">🏗️ 系统架构</div>
+                <div class="card-body">
+                    <div class="card-title">系统架构设计</div>
+                    <div class="card-desc">三层架构设计，包含前端可视化层、后端服务层和数据存储层。详细展示各层的模块组成和通信方式。</div>
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">架构层级</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">核心模块</div>
+                        </div>
+                    </div>
+                    <a href="architecture.html" class="card-link">查看详情 →</a>
+                </div>
+            </a>
+            
+            <!-- 数据模型 -->
+            <a href="data-models.html" class="card card-2">
+                <div class="card-header">📊 数据模型</div>
+                <div class="card-body">
+                    <div class="card-title">数据模型设计</div>
+                    <div class="card-desc">系统核心数据结构定义，包括犯罪记录、聚类热点、巡逻路线和车辆状态四个主要数据类。</div>
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">4</div>
+                            <div class="stat-label">数据类</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">23</div>
+                            <div class="stat-label">数据字段</div>
+                        </div>
+                    </div>
+                    <a href="data-models.html" class="card-link">查看详情 →</a>
+                </div>
+            </a>
+            
+            <!-- 模块划分 -->
+            <a href="modules.html" class="card card-3">
+                <div class="card-header">🔧 模块划分</div>
+                <div class="card-body">
+                    <div class="card-title">模块划分设计</div>
+                    <div class="card-desc">系统模块化架构，包括后端模块、前端模块和支持模块。展示各模块的功能和依赖关系。</div>
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">19</div>
+                            <div class="stat-label">总模块数</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">后端模块</div>
+                        </div>
+                    </div>
+                    <a href="modules.html" class="card-link">查看详情 →</a>
+                </div>
+            </a>
+            
+            <!-- 接口设计 -->
+            <a href="api-interfaces.html" class="card card-4">
+                <div class="card-header">🔌 接口设计</div>
+                <div class="card-body">
+                    <div class="card-title">接口设计</div>
+                    <div class="card-desc">REST API 和 WebSocket 事件协议设计，包括9个REST端点、5个WebSocket事件和完整的请求示例。</div>
+                    <div class="card-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">9</div>
+                            <div class="stat-label">REST端点</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">WebSocket事件</div>
+                        </div>
+                    </div>
+                    <a href="api-interfaces.html" class="card-link">查看详情 →</a>
+                </div>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <h3>📚 系统设计文档</h3>
+            <div class="footer-links">
+                <a href="architecture.html" class="footer-link">系统架构</a>
+                <a href="data-models.html" class="footer-link">数据模型</a>
+                <a href="modules.html" class="footer-link">模块划分</a>
+                <a href="api-interfaces.html" class="footer-link">接口设计</a>
+            </div>
+            <div class="footer-info">
+                <p>基于数字孪生的城市巡逻车智能路线规划与可视化系统</p>
+                <p style="margin-top: 8px;">© 2024 系统设计文档 | 版本 2.0.0</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

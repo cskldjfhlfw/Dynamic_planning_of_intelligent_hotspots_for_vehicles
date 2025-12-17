@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" font-family="Times New Roman, serif">
+  <defs>
+    <marker id="viz-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#333"/>
+    </marker>
+    <linearGradient id="building-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e0e0e0"/>
+      <stop offset="100%" style="stop-color:#a0a0a0"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Title -->
+  <text x="350" y="25" text-anchor="middle" font-size="14" font-weight="bold">Fig. 9. 3D Digital Twin Visualization Architecture</text>
+  
+  <!-- Left: Layer Stack -->
+  <rect x="30" y="50" width="280" height="300" fill="none" stroke="#333" stroke-width="1"/>
+  <text x="170" y="70" text-anchor="middle" font-size="10" font-weight="bold">(a) Visualization Layer Stack</text>
+  
+  <!-- Layer 5: UI Overlay -->
+  <rect x="50" y="90" width="240" height="40" fill="#f0f0f0" stroke="#333" stroke-width="1"/>
+  <text x="170" y="115" text-anchor="middle" font-size="9">UI Overlay Layer (HTML/CSS)</text>
+  <text x="260" y="105" font-size="7" fill="#666">z=5</text>
+  
+  <!-- Layer 4: Vehicle -->
+  <rect x="50" y="135" width="240" height="40" fill="#e0e0e0" stroke="#333" stroke-width="1"/>
+  <text x="170" y="160" text-anchor="middle" font-size="9">Vehicle Layer (Three.js GLB Models)</text>
+  <text x="260" y="150" font-size="7" fill="#666">z=4</text>
+  
+  <!-- Layer 3: Route -->
+  <rect x="50" y="180" width="240" height="40" fill="#d0d0d0" stroke="#333" stroke-width="1"/>
+  <text x="170" y="205" text-anchor="middle" font-size="9">Route Layer (Three.js Lines)</text>
+  <text x="260" y="195" font-size="7" fill="#666">z=3</text>
+  
+  <!-- Layer 2: Buildings -->
+  <rect x="50" y="225" width="240" height="40" fill="#c0c0c0" stroke="#333" stroke-width="1"/>
+  <text x="170" y="250" text-anchor="middle" font-size="9">Building Layer (Three.js Extrusions)</text>
+  <text x="260" y="240" font-size="7" fill="#666">z=2</text>
+  
+  <!-- Layer 1: Base Map -->
+  <rect x="50" y="270" width="240" height="40" fill="#b0b0b0" stroke="#333" stroke-width="1"/>
+  <text x="170" y="295" text-anchor="middle" font-size="9">Base Map Layer (Leaflet Tiles)</text>
+  <text x="260" y="285" font-size="7" fill="#666">z=1</text>
+  
+  <!-- Arrows showing composition -->
+  <line x1="170" y1="310" x2="170" y2="330" stroke="#333" stroke-width="1" marker-end="url(#viz-arrow)"/>
+  <text x="170" y="345" text-anchor="middle" font-size="8">Composite Render</text>
+  
+  <!-- Right: 3D Scene Diagram -->
+  <rect x="330" y="50" width="350" height="300" fill="none" stroke="#333" stroke-width="1"/>
+  <text x="505" y="70" text-anchor="middle" font-size="10" font-weight="bold">(b) 3D Scene Components</text>
+  
+  <!-- Ground plane (perspective) -->
+  <polygon points="380,280 630,280 680,320 330,320" fill="#e8e8e8" stroke="#333" stroke-width="1"/>
+  <text x="505" y="310" text-anchor="middle" font-size="8">Ground Plane (Map Tiles)</text>
+  
+  <!-- Buildings (3D boxes) -->
+  <!-- Building 1 -->
+  <polygon points="400,200 400,260 430,270 430,210" fill="url(#building-grad)" stroke="#333" stroke-width="1"/>
+  <polygon points="400,200 430,210 460,200 430,190" fill="#d0d0d0" stroke="#333" stroke-width="1"/>
+  <polygon points="430,190 460,200 460,260 430,270" fill="#c0c0c0" stroke="#333" stroke-width="1"/>
+  
+  <!-- Building 2 -->
+  <polygon points="500,180 500,260 530,270 530,190" fill="url(#building-grad)" stroke="#333" stroke-width="1"/>
+  <polygon points="500,180 530,190 560,180 530,170" fill="#d0d0d0" stroke="#333" stroke-width="1"/>
+  <polygon points="530,170 560,180 560,260 530,270" fill="#c0c0c0" stroke="#333" stroke-width="1"/>
+  
+  <!-- Building 3 (shorter) -->
+  <polygon points="580,220 580,260 610,270 610,230" fill="url(#building-grad)" stroke="#333" stroke-width="1"/>
+  <polygon points="580,220 610,230 640,220 610,210" fill="#d0d0d0" stroke="#333" stroke-width="1"/>
+  <polygon points="610,210 640,220 640,260 610,270" fill="#c0c0c0" stroke="#333" stroke-width="1"/>
+  
+  <!-- Route line -->
+  <polyline points="360,290 420,275 520,275 600,285" fill="none" stroke="#333" stroke-width="2"/>
+  
+  <!-- Vehicle (simple car shape) -->
+  <ellipse cx="480" cy="273" rx="12" ry="6" fill="#666" stroke="#333" stroke-width="1"/>
+  <rect x="472" y="265" width="16" height="8" fill="#888" stroke="#333" stroke-width="0.5"/>
+  
+  <!-- Hotspot markers -->
+  <circle cx="420" cy="275" r="5" fill="none" stroke="#333" stroke-width="1.5"/>
+  <circle cx="420" cy="275" r="2" fill="#333"/>
+  <circle cx="600" cy="285" r="5" fill="none" stroke="#333" stroke-width="1.5"/>
+  <circle cx="600" cy="285" r="2" fill="#333"/>
+  
+  <!-- Camera indicator -->
+  <polygon points="350,100 370,120 350,140" fill="none" stroke="#333" stroke-width="1"/>
+  <line x1="370" y1="120" x2="450" y2="200" stroke="#333" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="355" y="155" font-size="8">Camera</text>
+  
+  <!-- Labels -->
+  <line x1="430" y1="190" x2="430" y2="150" stroke="#666" stroke-width="0.5"/>
+  <text x="430" y="145" text-anchor="middle" font-size="7">Building</text>
+  <text x="430" y="155" text-anchor="middle" font-size="7">(OSM data)</text>
+  
+  <line x1="480" y1="265" x2="480" y2="240" stroke="#666" stroke-width="0.5"/>
+  <text x="480" y="235" text-anchor="middle" font-size="7">Vehicle</text>
+  <text x="480" y="245" text-anchor="middle" font-size="7">(GLB model)</text>
+  
+  <!-- Technology stack -->
+  <rect x="340" y="330" width="330" height="25" fill="#f5f5f5" stroke="#ccc" stroke-width="0.5"/>
+  <text x="505" y="347" text-anchor="middle" font-size="8">Three.js + WebGL | Leaflet.js | MediaPipe Hands (Gesture Control)</text>
+  
+  <!-- Footer -->
+  <text x="350" y="385" text-anchor="middle" font-size="9" fill="#666">Real-time 3D visualization with synchronized 2D map overlay and gesture-based interaction</text>
+</svg>

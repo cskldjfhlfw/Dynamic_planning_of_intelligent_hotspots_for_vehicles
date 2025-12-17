@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" font-family="Times New Roman, serif">
+  <defs>
+    <marker id="snap-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#333"/>
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="350" y="25" text-anchor="middle" font-size="14" font-weight="bold">Fig. 8. Road Network Snapping Process</text>
+  
+  <!-- Left: Before snapping -->
+  <rect x="30" y="50" width="300" height="250" fill="none" stroke="#333" stroke-width="1"/>
+  <text x="180" y="70" text-anchor="middle" font-size="10" font-weight="bold">(a) Direct Route (Before Snapping)</text>
+  
+  <!-- Road network (background) -->
+  <g stroke="#ccc" stroke-width="2">
+    <line x1="50" y1="100" x2="150" y2="100"/>
+    <line x1="150" y1="100" x2="150" y2="200"/>
+    <line x1="150" y1="200" x2="280" y2="200"/>
+    <line x1="280" y1="200" x2="280" y2="100"/>
+    <line x1="280" y1="100" x2="150" y2="100"/>
+    <line x1="150" y1="150" x2="280" y2="150"/>
+    <line x1="200" y1="100" x2="200" y2="200"/>
+    <line x1="100" y1="100" x2="100" y2="250"/>
+    <line x1="100" y1="250" x2="280" y2="250"/>
+  </g>
+  
+  <!-- Hotspots -->
+  <circle cx="80" cy="120" r="8" fill="#e8e8e8" stroke="#333" stroke-width="1"/>
+  <text x="80" y="123" text-anchor="middle" font-size="7">H1</text>
+  <circle cx="260" cy="130" r="8" fill="#e8e8e8" stroke="#333" stroke-width="1"/>
+  <text x="260" y="133" text-anchor="middle" font-size="7">H2</text>
+  <circle cx="240" cy="230" r="8" fill="#e8e8e8" stroke="#333" stroke-width="1"/>
+  <text x="240" y="233" text-anchor="middle" font-size="7">H3</text>
+  
+  <!-- Direct route (crosses buildings) -->
+  <line x1="80" y1="120" x2="260" y2="130" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="260" y1="130" x2="240" y2="230" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3"/>
+  
+  <!-- X marks for invalid crossing -->
+  <text x="170" y="115" font-size="12" fill="#666">✗</text>
+  <text x="255" y="180" font-size="12" fill="#666">✗</text>
+  
+  <text x="180" y="280" text-anchor="middle" font-size="8" fill="#666">Direct path crosses non-road areas</text>
+  
+  <!-- Arrow -->
+  <line x1="340" y1="175" x2="370" y2="175" stroke="#333" stroke-width="1.5" marker-end="url(#snap-arrow)"/>
+  <text x="355" y="165" font-size="8">KD-Tree</text>
+  <text x="355" y="195" font-size="8">Dijkstra</text>
+  
+  <!-- Right: After snapping -->
+  <rect x="380" y="50" width="300" height="250" fill="none" stroke="#333" stroke-width="1"/>
+  <text x="530" y="70" text-anchor="middle" font-size="10" font-weight="bold">(b) Snapped Route (After Snapping)</text>
+  
+  <!-- Road network (highlighted) -->
+  <g stroke="#ccc" stroke-width="2">
+    <line x1="400" y1="100" x2="500" y2="100"/>
+    <line x1="500" y1="100" x2="500" y2="200"/>
+    <line x1="500" y1="200" x2="630" y2="200"/>
+    <line x1="630" y1="200" x2="630" y2="100"/>
+    <line x1="630" y1="100" x2="500" y2="100"/>
+    <line x1="500" y1="150" x2="630" y2="150"/>
+    <line x1="550" y1="100" x2="550" y2="200"/>
+    <line x1="450" y1="100" x2="450" y2="250"/>
+    <line x1="450" y1="250" x2="630" y2="250"/>
+  </g>
+  
+  <!-- Hotspots -->
+  <circle cx="430" cy="120" r="8" fill="#e8e8e8" stroke="#333" stroke-width="1"/>
+  <text x="430" y="123" text-anchor="middle" font-size="7">H1</text>
+  <circle cx="610" cy="130" r="8" fill="#e8e8e8" stroke="#333" stroke-width="1"/>
+  <text x="610" y="133" text-anchor="middle" font-size="7">H2</text>
+  <circle cx="590" cy="230" r="8" fill="#e8e8e8" stroke="#333" stroke-width="1"/>
+  <text x="590" y="233" text-anchor="middle" font-size="7">H3</text>
+  
+  <!-- Snapped points on road -->
+  <circle cx="450" cy="100" r="4" fill="#333"/>
+  <circle cx="630" cy="130" r="4" fill="#333"/>
+  <circle cx="590" cy="250" r="4" fill="#333"/>
+  
+  <!-- Snap lines -->
+  <line x1="430" y1="112" x2="450" y2="100" stroke="#666" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <line x1="610" y1="122" x2="630" y2="130" stroke="#666" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <line x1="590" y1="222" x2="590" y2="250" stroke="#666" stroke-width="0.8" stroke-dasharray="2,2"/>
+  
+  <!-- Snapped route (follows roads) -->
+  <polyline points="450,100 500,100 630,100 630,130" fill="none" stroke="#333" stroke-width="2"/>
+  <polyline points="630,130 630,200 630,250 590,250" fill="none" stroke="#333" stroke-width="2"/>
+  
+  <!-- Checkmarks -->
+  <text x="530" y="95" font-size="10" fill="#333">✓</text>
+  <text x="625" y="180" font-size="10" fill="#333">✓</text>
+  
+  <text x="530" y="280" text-anchor="middle" font-size="8" fill="#666">Route follows actual road network</text>
+  
+  <!-- Algorithm steps -->
+  <rect x="30" y="310" width="650" height="30" fill="#f5f5f5" stroke="#ccc" stroke-width="0.5"/>
+  <text x="355" y="330" text-anchor="middle" font-size="9">Process: 1) Find nearest road node (KD-Tree O(log n)) → 2) Compute shortest path (Dijkstra O((V+E)log V)) → 3) Interpolate waypoints</text>
+</svg>

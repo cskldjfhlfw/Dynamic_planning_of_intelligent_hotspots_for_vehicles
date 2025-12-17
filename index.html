@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>巡逻车路线优化系统 - 数字孪生可视化</title>
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" 
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" 
+        crossorigin=""/>
+  
+  <!-- Cesium CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.104/Build/Cesium/Widgets/widgets.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1>🚔 巡逻车路线优化系统</h1>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" data-page="map">
+          <span class="nav-icon">🗺️</span>
+          <span class="nav-text">地图视图</span>
+        </button>
+        <button class="nav-btn" data-page="data">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">数据管理</span>
+        </button>
+      </nav>
+    </header>
+    
+    <!-- ========== 地图页面 ========== -->
+    <div id="mapPage" class="page-container active">
+      <!-- Map Container -->
+      <div id="map"></div>
+      
+      <!-- 左侧工具栏 -->
+      <div class="sidebar-toolbar">
+        <button class="toolbar-btn" data-panel="layers" title="图层控制">
+          <span class="toolbar-icon">🗂️</span>
+        </button>
+        <button class="toolbar-btn active" data-panel="analysis" title="犯罪分析">
+          <span class="toolbar-icon">🔍</span>
+        </button>
+        <button class="toolbar-btn" data-panel="stats" title="统计信息">
+          <span class="toolbar-icon">📈</span>
+        </button>
+        <button class="toolbar-btn" data-panel="simulation" title="巡逻模拟">
+          <span class="toolbar-icon">🚔</span>
+        </button>
+      </div>
+      
+      <!-- 可展开侧边面板 -->
+      <div class="sidebar-panel expanded" id="sidebarPanel">
+        <div class="panel-header">
+          <h3 id="panelTitle">犯罪分析</h3>
+          <button class="panel-close" id="panelClose">×</button>
+        </div>
+        
+        <!-- 图层控制面板 -->
+        <div class="panel-content" id="layersPanel" style="display: none;">
+          <div class="panel-section">
+            <h4>基础图层</h4>
+            <label class="toggle-switch">
+              <input type="checkbox" id="buildingLayer" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">🏢 建筑物</span>
+            </label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="roadLayer" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">🛣️ 道路</span>
+            </label>
+          </div>
+          <div class="panel-section">
+            <h4>分析图层</h4>
+            <label class="toggle-switch">
+              <input type="checkbox" id="crimeLayer">
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">🔴 犯罪点</span>
+            </label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="hotspotLayer">
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">🎯 热点区域</span>
+            </label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="routeLayer">
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">🚔 巡逻路线</span>
+            </label>
+          </div>
+        </div>
+        
+        <!-- 犯罪分析面板 -->
+        <div class="panel-content" id="analysisPanel">
+          <div class="panel-section">
+            <h4>数据生成</h4>
+            <div class="input-group">
+              <label>生成数量</label>
+              <div class="input-with-slider">
+                <input type="range" id="crimeCountSlider" min="50" max="500" value="200">
+                <input type="number" id="crimeCount" value="200" min="50" max="500">
+              </div>
+            </div>
+            <div class="input-group">
+              <label>巡逻车数</label>
+              <div class="input-with-slider">
+                <input type="range" id="vehicleCountSlider" min="1" max="10" value="3">
+                <input type="number" id="vehicleCount" value="3" min="1" max="10">
+              </div>
+            </div>
+            <div class="input-group">
+              <label>优化算法</label>
+              <select id="algorithmSelect" class="modern-select">
+                <option value="vrp" selected>VRP + 2-opt (最近邻启发式)</option>
+                <option value="vrp_greedy">VRP 贪心算法</option>
+              </select>
+              <small class="algorithm-hint" id="algorithmHint">最近邻启发式 + 2-opt局部搜索优化</small>
+            </div>
+          </div>
+          
+          <div class="panel-section">
+            <h4>操作</h4>
+            <div class="action-buttons">
+              <button id="generateBtn" class="action-btn generate">
+                <span class="btn-icon">✨</span>
+                <span>生成数据</span>
+              </button>
+              <button id="analyzeBtn" class="action-btn analyze">
+                <span class="btn-icon">🎯</span>
+                <span>分析热点</span>
+              </button>
+              <button id="optimizeBtn" class="action-btn optimize">
+                <span class="btn-icon">🚀</span>
+                <span>优化路线</span>
+              </button>
+              <button id="clearBtn" class="action-btn clear">
+                <span class="btn-icon">🗑️</span>
+                <span>清除数据</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="panel-section stats-cards">
+            <div class="mini-stat-card">
+              <span class="mini-stat-value" id="crimeTotal">0</span>
+              <span class="mini-stat-label">犯罪记录</span>
+            </div>
+            <div class="mini-stat-card">
+              <span class="mini-stat-value" id="hotspotTotal">0</span>
+              <span class="mini-stat-label">热点数量</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 统计信息面板 -->
+        <div class="panel-content" id="statsPanel" style="display: none;">
+          <div class="panel-section">
+            <h4>地图统计</h4>
+            <div class="stat-row">
+              <span class="stat-label">建筑物数量</span>
+              <span class="stat-value" id="buildingCount">0</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">道路数量</span>
+              <span class="stat-value" id="roadCount">0</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 巡逻模拟面板 -->
+        <div class="panel-content" id="simulationPanel" style="display: none;">
+          <div class="panel-section">
+            <h4>模拟参数</h4>
+            <div class="input-group">
+              <label>模拟速度 (km/h)</label>
+              <div class="input-with-slider">
+                <input type="range" id="simSpeedSlider" min="10" max="120" value="40">
+                <input type="number" id="simSpeed" value="40" min="10" max="120">
+              </div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="loopCheckbox" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">循环巡逻</span>
+            </label>
+          </div>
+          
+          <div class="panel-section">
+            <h4>控制</h4>
+            <div class="action-buttons">
+              <button id="startSimBtn" class="action-btn generate">
+                <span class="btn-icon">▶️</span>
+                <span>开始模拟</span>
+              </button>
+              <button id="stopSimBtn" class="action-btn clear" disabled>
+                <span class="btn-icon">⏹️</span>
+                <span>停止模拟</span>
+              </button>
+            </div>
+          </div>
+          
+          <div class="panel-section">
+            <h4>车辆状态</h4>
+            <div class="sim-status-indicator">
+              <span class="status-dot" id="simStatusDot"></span>
+              <span id="simStatusText">未运行</span>
+            </div>
+            <div id="vehicleStatusList" class="vehicle-status-list">
+              <p class="empty-hint">暂无车辆数据</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 3D切换按钮 -->
+      <button id="toggle3dBtn" class="toggle-3d-btn" title="切换3D视图">
+        <span class="btn-3d-icon">🌐</span>
+        <span class="btn-3d-text">3D</span>
+      </button>
+      
+    </div>
+    
+    <!-- ========== 数据管理页面 ========== -->
+    <div id="dataPage" class="page-container">
+      <div class="data-page-layout">
+        <!-- 左侧统计卡片 -->
+        <aside class="data-sidebar">
+          <div class="sidebar-card gradient-blue">
+            <div class="card-icon">📊</div>
+            <div class="card-content">
+              <span class="card-value" id="totalRecords">0</span>
+              <span class="card-label">总记录数</span>
+            </div>
+          </div>
+          
+          <div class="sidebar-card gradient-purple">
+            <div class="card-icon">🎯</div>
+            <div class="card-content">
+              <span class="card-value" id="totalHotspots">0</span>
+              <span class="card-label">热点数量</span>
+            </div>
+          </div>
+          
+          <div class="sidebar-card type-distribution">
+            <h4>类型分布</h4>
+            <div class="distribution-chart" id="typeDistribution">
+              <div class="empty-hint">暂无数据</div>
+            </div>
+          </div>
+          
+          <div class="sidebar-actions">
+            <button id="refreshDataBtn" class="sidebar-action-btn refresh">
+              <span>🔄</span> 刷新数据
+            </button>
+            <button id="exportDataBtn" class="sidebar-action-btn export">
+              <span>📥</span> 导出CSV
+            </button>
+            <button id="clearAllBtn" class="sidebar-action-btn danger">
+              <span>🗑️</span> 清除所有
+            </button>
+          </div>
+        </aside>
+        
+        <!-- 右侧数据表格 -->
+        <main class="data-main">
+          <div class="data-header">
+            <h2>犯罪记录列表</h2>
+            <div class="filter-bar">
+              <select id="typeFilter" class="modern-select">
+                <option value="">全部类型</option>
+                <option value="theft">盗窃</option>
+                <option value="robbery">抢劫</option>
+                <option value="assault">袭击</option>
+                <option value="burglary">入室盗窃</option>
+                <option value="vandalism">破坏</option>
+                <option value="fraud">诈骗</option>
+              </select>
+              <button id="filterBtn" class="filter-btn">筛选</button>
+            </div>
+          </div>
+          
+          <div class="table-container">
+            <table class="modern-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>类型</th>
+                  <th>位置</th>
+                  <th>时间</th>
+                  <th>严重程度</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="crimeDataBody">
+                <tr class="empty-row">
+                  <td colspan="6">
+                    <div class="empty-state">
+                      <span class="empty-icon">📭</span>
+                      <p>暂无数据</p>
+                      <small>请先在地图页面生成犯罪数据</small>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="pagination-bar">
+            <button id="prevPageBtn" class="page-btn" disabled>
+              <span>«</span> 上一页
+            </button>
+            <div class="page-indicator">
+              <span id="currentPage">1</span> / <span id="totalPages">1</span>
+            </div>
+            <button id="nextPageBtn" class="page-btn">
+              下一页 <span>»</span>
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <p class="loading-text">正在加载地图数据...</p>
+    </div>
+    
+    <!-- Error Message -->
+    <div class="error-message hidden" id="errorMessage">
+      <div class="error-icon">⚠️</div>
+      <h3>加载失败</h3>
+      <p id="errorText">无法加载OSM数据文件</p>
+    </div>
+    
+    <!-- 3D Container -->
+    <div id="cesiumContainer" class="cesium-container hidden">
+      <div class="scan-line"></div>
+      <div class="corner-decoration top-left"></div>
+      <div class="corner-decoration top-right"></div>
+      <div class="corner-decoration bottom-left"></div>
+      <div class="corner-decoration bottom-right"></div>
+      <div class="tech-title">
+        <h2>🌐 数字孪生 · 城市三维可视化</h2>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" 
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" 
+          crossorigin=""></script>
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  
+  <!-- Socket.IO for WebSocket support -->
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <!-- Leaflet Rotation Plugin for vehicle markers -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet-rotatedmarker@0.2.0/leaflet.rotatedMarker.min.js"></script>
+  
+  <script src="src/js/resourcePreloader.js"></script>
+  <script src="src/js/models.js"></script>
+  <script src="src/js/osmParser.js"></script>
+  <script src="src/js/mapController.js"></script>
+  <script src="src/js/buildingRenderer.js"></script>
+  <script src="src/js/roadRenderer.js"></script>
+  <script src="src/js/threejs3dRenderer.js"></script>
+  <script src="src/js/handGestureController.js"></script>
+  <script src="src/js/layerController.js"></script>
+  <script src="src/js/apiService.js"></script>
+  <script src="src/js/crimeLayerRenderer.js"></script>
+  <script src="src/js/dataManager.js"></script>
+  <script src="src/js/vehicleSimulation.js"></script>
+  <script src="src/js/simulationPanel.js"></script>
+  <script src="src/js/app.js"></script>
+</body>
+</html>

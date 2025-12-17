@@ -1,0 +1,252 @@
+# Implementation Plan
+
+- [x] 1. Implement Spatial Index and Distance Utilities
+  - [x] 1.1 Create SpatialIndex class with KD-Tree implementation
+    - Implement `build()` method to construct KD-Tree from node coordinates
+    - Implement `query_nearest()` method for k-nearest neighbor queries
+    - Use scipy.spatial.KDTree for efficient implementation
+    - _Requirements: 3.1, 3.3_
+  - [x]* 1.2 Write property test for nearest node correctness
+    - **Property 1: Nearest Node Correctness**
+    - **Validates: Requirements 1.1, 7.1**
+  - [x] 1.3 Implement Haversine distance utility functions
+    - Create `haversine_distance(coord1, coord2)` function
+    - Create `calculate_bearing(coord1, coord2)` function for heading calculation
+    - _Requirements: 1.5_
+  - [x]* 1.4 Write property tests for distance calculations
+    - **Property 4: Haversine Distance Symmetry**
+    - **Property 5: Triangle Inequality**
+    - **Validates: Requirements 1.5, 7.4**
+
+- [x] 2. Implement RoadSnapper Service
+  - [x] 2.1 Create RoadSnapper class with road network integration
+    - Initialize with RoadNetworkPreprocessor instance
+    - Build spatial index on initialization
+    - Implement `find_nearest_node()` with max_distance threshold
+    - _Requirements: 1.1, 1.2_
+  - [x] 2.2 Implement shortest path computation
+    - Implement `get_road_path()` using NetworkX Dijkstra
+    - Return complete coordinate sequence for the path
+    - Handle disconnected nodes gracefully
+    - _Requirements: 1.3, 1.4, 3.2_
+  - [x]* 2.3 Write property tests for shortest path (optional)
+
+
+    - **Property 2: Shortest Path Optimality**
+    - **Property 3: Path Connectivity**
+    - **Validates: Requirements 1.3, 1.4, 7.2**
+  - [x] 2.4 Implement waypoint snapping pipeline
+    - Implement `snap_waypoints()` to process waypoint list
+    - Combine path segments into complete route
+    - Calculate straight-line and road distances
+    - Handle snapping errors and partial results
+    - _Requirements: 2.1, 2.2, 2.3, 2.4_
+  - [x]* 2.5 Write property tests for route snapping
+    - **Property 6: Road Distance Lower Bound**
+    - **Property 7: Route Segment Continuity**
+    - **Property 9: Road Distance Additivity**
+    - **Validates: Requirements 2.3, 2.4, 5.2, 7.3**
+
+- [x] 3. Implement Data Models and Serialization
+  - [x] 3.1 Create SnappedRoute, RoadSegment, SnappingError dataclasses
+    - Define all fields as specified in design
+    - Implement `to_dict()` and `from_dict()` methods
+    - _Requirements: 3.4, 4.1_
+  - [x] 3.2 Create VehicleState dataclass
+    - Define all fields: vehicle_id, latitude, longitude, heading, speed, status, etc.
+    - Implement `to_dict()` method for JSON serialization
+    - _Requirements: 8.2_
+  - [x]* 3.3 Write property test for serialization round-trip
+    - **Property 8: Serialization Round-Trip**
+    - **Validates: Requirements 3.4, 7.5**
+  - [x]* 3.4 Write property test for segment completeness (optional)
+
+
+    - **Property 10: Segment Road Type Completeness**
+    - **Validates: Requirements 4.2**
+
+- [x] 4. Checkpoint - Ensure all tests pass
+  - All 138 tests passing (97 original + 41 new)
+
+- [x] 5. Integrate Road Snapping with Route Optimizer
+  - [x] 5.1 Enhance RouteOptimizer to use RoadSnapper
+    - Created `RoadSnappedRouteOptimizer` class in optimizer.py
+    - Implemented `optimize_routes_with_snapping()` method
+    - Calculate actual road distances
+    - _Requirements: 2.1, 2.2, 2.3_
+  - [x] 5.2 Add efficiency ratio calculation and flagging
+    - Calculate road_distance / straight_line_distance ratio
+    - Flag routes with ratio > 2.0 for review
+    - _Requirements: 5.1, 5.3_
+  - [x]* 5.3 Write property test for efficiency flagging
+    - **Property 17: Efficiency Ratio Flagging**
+    - **Validates: Requirements 5.3**
+
+- [x] 6. Implement Vehicle Simulator
+  - [x] 6.1 Create VehicleSimulator class
+    - Initialize with list of SnappedRoutes
+    - Implement vehicle state tracking for each vehicle
+    - Support configurable simulation speed
+    - _Requirements: 8.1, 11.4_
+  - [x] 6.2 Implement position interpolation along path
+    - Implement `_interpolate_position()` for smooth movement
+    - Calculate position based on progress along path
+    - Handle path segment transitions
+    - _Requirements: 10.1, 11.1_
+  - [x] 6.3 Implement heading calculation
+    - Calculate bearing from current to next position
+    - Implement `_smooth_heading_transition()` at intersections
+    - _Requirements: 11.2, 11.3_
+  - [x] 6.4 Implement waypoint detection and status updates
+    - Detect when vehicle reaches waypoint (within 10m)
+    - Update status to "at_waypoint"
+    - Support configurable dwell time
+    - _Requirements: 8.3, 11.5_
+  - [x] 6.5 Implement route completion handling
+    - Detect route completion
+    - Support loop or stop modes
+    - Update status to "completed" when done
+    - _Requirements: 8.5_
+  - [x]* 6.6 Write property tests for vehicle simulation (optional)
+
+
+    - **Property 11: Vehicle Position On Path**
+    - **Property 12: Heading Direction Correctness**
+    - **Property 13: Heading Continuity**
+    - **Property 14: Waypoint Status Update**
+    - **Validates: Requirements 8.1, 8.3, 10.1, 11.1, 11.2, 11.3**
+
+- [x] 7. Checkpoint - Ensure all tests pass
+  - All tests passing
+
+- [x] 8. Implement Broadcast Service and WebSocket API
+  - [x] 8.1 Create BroadcastService class
+    - Implement WebSocket client management
+    - Implement `broadcast_vehicle_update()` method
+    - Implement `broadcast_simulation_status()` method
+    - _Requirements: 9.1_
+  - [x] 8.2 Add WebSocket endpoint to Flask app
+    - Use flask-socketio for WebSocket support
+    - Handle connect/disconnect events
+    - Implement simulation start/stop handlers
+    - _Requirements: 9.1, 9.4, 9.5_
+  - [x] 8.3 Implement simulation loop with broadcasting
+    - Create background thread for simulation updates
+    - Broadcast vehicle states at configurable interval
+    - Handle simulation start/stop commands
+    - _Requirements: 8.4_
+
+- [x] 9. Implement Real Vehicle Data API
+  - [x] 9.1 Create REST endpoint for real vehicle data input
+    - POST /api/vehicles/position endpoint
+    - Validate incoming data format
+    - Broadcast to connected clients
+    - _Requirements: 10.2, 10.3_
+  - [x] 9.2 Implement route deviation detection
+    - Calculate distance from vehicle position to planned route
+    - Flag deviation when distance > 50m via `is_deviation` field
+    - Include deviation info in broadcast
+    - _Requirements: 10.5_
+  - [x]* 9.3 Write property tests for data handling (optional)
+
+
+
+    - **Property 15: Data Format Consistency**
+    - **Property 16: Route Deviation Detection**
+    - **Validates: Requirements 10.4, 10.5**
+
+- [x] 10. Update API Routes
+  - [x] 10.1 Enhance /api/routes/optimize endpoint
+    - Added POST /api/routes/optimize-snapped endpoint
+    - Return road_path coordinates in response
+    - Include road_type for each segment
+    - Include both straight-line and road distances
+    - Handle partial snapping failures
+    - _Requirements: 4.1, 4.2, 4.3, 5.1_
+  - [x] 10.2 Add simulation control endpoints
+    - POST /api/simulation/start - Start simulation
+    - POST /api/simulation/stop - Stop simulation
+    - GET /api/simulation/status - Get current status
+    - _Requirements: 9.4, 9.5_
+  - [x] 10.3 Add vehicle status endpoint
+    - GET /api/vehicles - Get all vehicle states
+    - GET /api/vehicles/{id} - Get specific vehicle state
+    - _Requirements: 8.2_
+
+- [x] 11. Implement Frontend Components
+  - [x] 11.1 Create WebSocket client module
+    - Implemented in src/js/vehicleSimulation.js
+    - Connection management with auto-reconnect
+    - Handle vehicle update messages
+    - Handle simulation status messages
+    - _Requirements: 9.1_
+  - [x] 11.2 Create VehicleRenderer for 3D map
+    - Render vehicle 3D model at position
+    - Update position and heading on updates
+    - Display status indicator (color/label)
+    - _Requirements: 9.2, 9.3_
+  - [x] 11.3 Create SimulationPanel UI component
+    - Implemented in src/js/simulationPanel.js
+    - Add Start/Stop simulation buttons
+    - Add speed control slider
+    - Display simulation status
+    - _Requirements: 9.4, 9.5_
+  - [x] 11.4 Integrate with existing map controller
+    - Add vehicle layer to map
+    - Update vehicles on WebSocket messages
+    - Handle simulation state changes
+    - _Requirements: 9.2_
+
+- [x] 12. Update Algorithm Documentation
+  - [x] 12.1 Add Road Snapping Algorithm section to docs/算法技术说明文档.md
+    - Document KD-Tree spatial indexing with complexity analysis
+    - Document nearest neighbor search algorithm
+    - Include mathematical formulas and pseudocode
+    - _Requirements: 6.1, 6.2_
+  - [x] 12.2 Add Shortest Path Algorithm section
+    - Document Dijkstra's algorithm with pseudocode
+    - Include complexity analysis O((V+E)logV)
+    - Document path reconstruction
+    - _Requirements: 6.3_
+  - [x] 12.3 Add Vehicle Simulation Algorithm section
+    - Document position interpolation algorithm
+    - Document bearing calculation formula
+    - Document smooth heading transition algorithm
+    - _Requirements: 6.1_
+  - [x] 12.4 Add Haversine Formula section
+    - Include complete formula derivation
+    - Document coordinate conversion
+    - Include numerical examples
+    - _Requirements: 6.4_
+
+- [x] 13. Update Project Documentation
+  - [x] 13.1 Update docs/项目总说明文档.md
+    - Add Road Snapping Service description
+    - Add Vehicle Simulation Service description
+    - Update API documentation with new endpoints
+    - Update architecture diagram
+    - _Requirements: 6.5_
+
+- [x] 14. Integrate Real OSM Road Data
+  - [x] 14.1 Create OSM Parser for backend
+    - Implemented `backend/osm_parser.py` with OSMParser class
+    - Parse OSM XML files to extract road network
+    - Filter road types (motorway, trunk, primary, secondary, tertiary, residential)
+    - Build road edges for graph construction
+    - _Requirements: 1.1, 3.1_
+  - [x] 14.2 Update route optimization to use real road data
+    - Modified `/api/routes/optimize-snapped` to load OSM data
+    - Automatic fallback to demo network if OSM not available
+    - Return network source and statistics in response
+    - _Requirements: 2.1, 2.2_
+  - [x] 14.3 Add OSM parser tests
+    - Created `backend/tests/test_osm_parser.py` with 12 tests
+    - Test XML parsing, road extraction, edge generation
+    - Test edge cases (empty files, missing nodes, non-road ways)
+    - _Requirements: 7.1_
+
+- [x] 15. Final Checkpoint - Ensure all tests pass
+  - All 168 tests passing (150 original + 18 new property tests)
+  - Property tests added for: shortest path, segment completeness, vehicle simulation, data handling
+  - OSM road network loaded: 12,383 nodes, 14,406 edges
+  - Routes now follow actual roads from OpenStreetMap data

@@ -1,0 +1,122 @@
+# Implementation Plan
+
+- [x] 1. Integrate simulation control into sidebar toolbar
+  - [x] 1.1 Add simulation toolbar button to sidebar
+    - Add new toolbar button with patrol car icon (🚔) to `.sidebar-toolbar` in index.html
+    - Add `data-panel="simulation"` attribute for panel switching
+    - _Requirements: 1.4_
+  - [x] 1.2 Create simulation panel content in sidebar
+    - Add new `#simulationPanel` div inside `.sidebar-panel` in index.html
+    - Include speed slider, loop checkbox, start/stop buttons (without optimize button)
+    - Include vehicle status list section
+    - _Requirements: 1.1, 1.2, 2.1_
+  - [x] 1.3 Update panel switching logic in app.js
+    - Modify toolbar button click handlers to support simulation panel
+    - Update `panelTitle` text when simulation panel is active
+    - Ensure panel exclusivity (only one panel visible at a time)
+    - _Requirements: 1.3_
+
+- [x] 2. Modify VehicleSimulationManager for 3D support
+  - [x] 2.1 Add render mode tracking
+    - Add `is3DMode` property to VehicleSimulationManager
+    - Add `threeJSRenderer` reference property
+    - Add `setRenderMode(is3D, renderer)` method
+    - _Requirements: 3.1, 3.3_
+  - [x] 2.2 Simplify 2D marker rendering to tracking dots
+    - Modify `_createVehicleIcon()` to create simple colored circle marker
+    - Keep vehicle state tracking in `this.vehicles` Map
+    - Update marker position on vehicle updates
+    - _Requirements: 3.1, 3.2, 3.4_
+  - [x] 2.4 Add 3D vehicle update method
+    - Implement `_update3DVehicle(vehicle)` method
+    - Call ThreeJS3DRenderer methods for vehicle updates
+    - Handle coordinate conversion from geo to scene coordinates
+    - _Requirements: 4.2_
+
+- [x] 3. Extend ThreeJS3DRenderer with vehicle entity management
+  - [x] 3.1 Add vehicle entity data structures
+    - Add `vehicleEntities` Map to store vehicle 3D objects
+    - Define STATUS_COLORS constant for status-color mapping
+    - _Requirements: 5.3_
+  - [x] 3.2 Implement addVehicle method
+    - Create 3D vehicle group with body and light meshes
+    - Apply color based on vehicle status
+    - Add userData for interaction (type, vehicleId, status)
+    - Position vehicle using geoToScene conversion
+    - _Requirements: 4.1, 4.3_
+  - [x] 3.3 Implement updateVehicle method
+    - Update vehicle position from geo coordinates
+    - Update vehicle heading/rotation
+    - Update color if status changed
+    - _Requirements: 4.2_
+  - [x] 3.5 Implement removeVehicle method
+    - Remove vehicle entity from scene
+    - Dispose geometry and materials
+    - Remove from vehicleEntities Map
+    - _Requirements: 4.4_
+  - [x] 3.7 Implement clearVehicles method
+    - Remove all vehicle entities from scene
+    - Clean up all resources
+    - _Requirements: 4.4_
+
+- [x] 4. Add 3D vehicle interaction
+  - [x] 4.1 Add vehicle hover tooltip
+    - Extend existing onMouseMove handler to detect vehicle entities
+    - Display tooltip with vehicle ID, status, speed
+    - _Requirements: 5.1_
+  - [x] 4.2 Add vehicle click info panel
+    - Extend existing onClick handler for vehicle entities
+    - Display detailed vehicle info in info panel
+    - _Requirements: 5.2_
+
+- [x] 5. Integrate 3D vehicles with mode switching
+  - [x] 5.1 Update enter3dMode function
+    - Call `vehicleSimManager.setRenderMode(true, ThreeJS3DRenderer)`
+    - Create 3D entities for all existing vehicles
+    - _Requirements: 3.3, 4.1_
+  - [x] 5.2 Update exit3dMode function
+    - Call `vehicleSimManager.setRenderMode(false, null)`
+    - Clear all 3D vehicle entities
+    - _Requirements: 3.1_
+  - [x] 5.3 Connect simulation panel to sidebar
+    - Initialize simulation panel content in sidebar on app init
+    - Wire up simulation manager callbacks to update sidebar panel
+    - _Requirements: 1.1, 1.2_
+
+- [x] 6. Remove old simulation panel
+  - [x] 6.1 Remove floating simulation panel
+    - Remove `#simulation-panel` container from index.html
+    - Remove old SimulationPanel class instantiation from app.js
+    - Clean up related CSS styles
+    - _Requirements: 2.1_
+
+- [x] 7. Add 3D mode simulation control panel
+  - [x] 7.1 Create simulation panel in 3D toolbar
+    - Add 🚔 button to 3D toolbar
+    - Create floating simulation control panel with speed, loop, start/stop
+    - Add vehicle status list display
+    - _Requirements: 1.1, 1.2_
+  - [x] 7.2 Wire up 3D simulation callbacks
+    - Add window.onSimulation3DStart and window.onSimulation3DStop callbacks
+    - Update 3D status display when simulation status changes
+    - Update 3D vehicle list when vehicles update
+    - _Requirements: 1.1, 4.1, 4.2_
+
+- [x] 8. Fix route optimization for simulation
+  - [x] 8.1 Use road-snapped routes API
+    - Change handleOptimizeRoutes to call /routes/optimize-snapped
+    - This enables vehicle simulation to work with proper road paths
+    - _Requirements: 4.1, 4.2_
+
+- [x] 9. Final integration and cleanup
+  - [x] 9.1 Update CSS styles
+    - Add styles for simulation panel content in sidebar
+    - Add vehicle-tracking-dot styles for 2D markers
+    - Ensure consistent styling with other sidebar panels
+    - _Requirements: 1.2_
+  - [x] 9.2 Add debug logging
+    - Add console logs for vehicle updates in 2D and 3D modes
+    - Help diagnose any remaining issues
+    - _Requirements: 1.1, 4.1, 4.2_
+
+- [x] 10. Final Checkpoint - Implementation complete
