@@ -55,8 +55,10 @@ docs/*.md
 # Large files and data
 *.tif
 *.tiff
+*.png
 *.db
 crime_data.db
+GISDATA/
 
 # Node modules (if using frontend)
 node_modules/
@@ -71,3 +73,5 @@ build/
 .env
 .env.local
 .env.*.local
+GISDATA/map/*.png
+GISDATA/map/*.tif
